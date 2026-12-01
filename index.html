@@ -8,31 +8,167 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:tahoma,Arial}
-header{background:#080808;padding:22px;text-align:center;border-bottom:1px solid #b99545}
-.logo{font-size:30px;color:#d9b45c;font-weight:bold}
-nav{display:flex;justify-content:center;gap:22px;padding:17px;flex-wrap:wrap}
-a{color:#e4c477;text-decoration:none}
-.hero{text-align:center;padding:55px 15px;background:linear-gradient(120deg,#171717,#292218)}
-.hero h1{color:#e4c477;font-size:30px}
+
+body{
+margin:0;
+background:#101010;
+color:#fff;
+font-family:tahoma,Arial;
+}
+
+header{
+background:#080808;
+padding:22px;
+text-align:center;
+border-bottom:1px solid #b99545;
+}
+
+.logo{
+font-size:30px;
+color:#d9b45c;
+font-weight:bold;
+}
+
+nav{
+display:flex;
+justify-content:center;
+gap:22px;
+padding:17px;
+flex-wrap:wrap;
+}
+
+a{
+color:#e4c477;
+text-decoration:none;
+}
+
+.hero{
+text-align:center;
+padding:45px 15px;
+background:linear-gradient(120deg,#171717,#292218);
+}
+
 .hero p{color:#ccc}
-.btn{background:#c9a34d;color:#111;padding:12px 22px;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
-.btn:hover{background:#e4c477}
-.section{padding:25px 16px;max-width:1100px;margin:auto}
-.section h2{color:#e4c477;text-align:center}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.product{background:#1d1d1d;border:1px solid #393126;border-radius:12px;padding:14px;text-align:center}
-.product img{width:100%;height:190px;object-fit:contain;background:#fff;border-radius:8px}
-.product h3{color:#e4c477}
-.price{font-weight:bold;color:#fff}
-.cart-box{background:#1d1d1d;border:1px solid #393126;border-radius:12px;padding:18px}
-.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #444;padding:14px 0}
-.cart-actions{display:flex;align-items:center;gap:10px}
-.small-btn{background:#c9a34d;border:0;border-radius:5px;padding:7px 12px;cursor:pointer}
-.remove{background:#9e3434;color:white}
-.total{color:#e4c477;font-size:20px;font-weight:bold;text-align:center;margin-top:20px}
-.empty{text-align:center;color:#aaa;padding:20px}
-footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:35px}
+
+.btn{
+background:#c9a34d;
+color:#111;
+padding:12px 15px;
+border:0;
+border-radius:6px;
+font-weight:bold;
+cursor:pointer;
+}
+
+.section{
+padding:25px 12px;
+max-width:1100px;
+margin:auto;
+}
+
+.section h2{
+color:#e4c477;
+text-align:center;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+}
+
+.product{
+min-width:0;
+background:#1d1d1d;
+border:1px solid #393126;
+border-radius:12px;
+padding:10px;
+text-align:center;
+}
+
+.product img{
+width:100%;
+height:160px;
+object-fit:contain;
+background:#fff;
+border-radius:8px;
+}
+
+.product h3{
+color:#e4c477;
+font-size:14px;
+}
+
+.price{
+font-weight:bold;
+color:#fff;
+font-size:13px;
+}
+
+.product .btn{
+width:100%;
+padding:10px 5px;
+font-size:12px;
+}
+
+.cart-box{
+background:#1d1d1d;
+border:1px solid #393126;
+border-radius:12px;
+padding:15px;
+}
+
+.cart-item{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+flex-wrap:wrap;
+border-bottom:1px solid #444;
+padding:14px 0;
+}
+
+.cart-actions{
+display:flex;
+align-items:center;
+gap:7px;
+}
+
+.small-btn{
+background:#c9a34d;
+border:0;
+border-radius:5px;
+padding:7px 10px;
+cursor:pointer;
+}
+
+.remove{
+background:#9e3434;
+color:white;
+}
+
+.total{
+color:#e4c477;
+font-size:18px;
+font-weight:bold;
+text-align:center;
+margin-top:20px;
+line-height:2;
+}
+
+.empty{
+text-align:center;
+color:#aaa;
+padding:20px;
+}
+
+footer{
+text-align:center;
+background:#080808;
+padding:25px;
+color:#aaa;
+margin-top:35px;
+}
 </style>
 </head>
 
@@ -48,17 +184,19 @@ footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:3
 <a href="#men">ساعت مردانه</a>
 <a href="#women">ساعت زنانه</a>
 <a href="#contact">تماس با ما</a>
-<a href="#cart">سبد خرید: <span id="count">0</span></a>
+<a href="#cart">سبد خرید: <span id="count">۰</span></a>
 </nav>
 
 <section class="hero">
-<h1>زمان، امضای شخصیت شماست</h1>
 <p>جدیدترین ساعت‌های مردانه و زنانه</p>
-<button class="btn" onclick="document.getElementById('men').scrollIntoView()">مشاهده محصولات</button>
+<button class="btn" onclick="document.getElementById('men').scrollIntoView()">
+مشاهده محصولات
+</button>
 </section>
 
 <section class="section" id="men">
 <h2>ساعت‌های مردانه</h2>
+
 <div class="products">
 
 <div class="product">
@@ -80,6 +218,7 @@ footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:3
 
 <section class="section" id="women">
 <h2>ساعت‌های زنانه</h2>
+
 <div class="products">
 
 <div class="product">
@@ -101,22 +240,28 @@ footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:3
 
 <section class="section" id="cart">
 <h2>سبد خرید شما</h2>
+
 <div class="cart-box">
+
 <div id="cartitems">
 <p class="empty">سبد خرید شما خالی است.</p>
 </div>
 
 <div class="total">
-تعداد محصولات: <span id="cartcount">0</span>
-<br><br>
-مبلغ کل: <span id="total">۰</span> تومان
+تعداد محصولات: <span id="cartcount">۰</span>
+<br>
+مبلغ کل:
+<span id="total">۰</span> تومان
 </div>
+
 </div>
 </section>
 
 <section class="section" id="contact">
 <h2>تماس با ساعت ۲۴</h2>
-<p style="text-align:center">برای ثبت سفارش و دریافت راهنمایی با ما در ارتباط باشید.</p>
+<p style="text-align:center">
+برای ثبت سفارش و دریافت راهنمایی با ما در ارتباط باشید.
+</p>
 </section>
 
 <footer>
@@ -124,6 +269,7 @@ footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:3
 </footer>
 
 <script>
+
 const products = [
 {id:1,name:"ساعت کلاسیک مردانه",price:2450000},
 {id:2,name:"ساعت اسپرت مردانه",price:1890000},
@@ -148,11 +294,11 @@ cart.push({...product,qty:1});
 }
 
 renderCart();
-document.getElementById("cart").scrollIntoView({behavior:"smooth"});
 }
 
 function changeQty(id,amount){
 let item=cart.find(x=>x.id===id);
+
 if(!item)return;
 
 item.qty+=amount;
@@ -170,42 +316,56 @@ renderCart();
 }
 
 function renderCart(){
+
 let box=document.getElementById("cartitems");
 let totalCount=0;
 let totalPrice=0;
 
 if(cart.length===0){
+
 box.innerHTML='<p class="empty">سبد خرید شما خالی است.</p>';
+
 }else{
+
 box.innerHTML=cart.map(item=>{
+
 totalCount+=item.qty;
 totalPrice+=item.price*item.qty;
 
 return `
 <div class="cart-item">
+
 <div>
 <strong>${item.name}</strong>
 <p>${formatPrice(item.price)} تومان</p>
 </div>
 
 <div class="cart-actions">
+
 <button class="small-btn" onclick="changeQty(${item.id},-1)">−</button>
+
 <strong>${formatPrice(item.qty)}</strong>
+
 <button class="small-btn" onclick="changeQty(${item.id},1)">+</button>
+
 <button class="small-btn remove" onclick="removeItem(${item.id})">حذف</button>
-</div>
 
 </div>
+</div>
 `;
+
 }).join("");
+
 }
 
 document.getElementById("count").textContent=formatPrice(totalCount);
 document.getElementById("cartcount").textContent=formatPrice(totalCount);
 document.getElementById("total").textContent=formatPrice(totalPrice);
+
 }
 
 renderCart();
+
 </script>
 
 </body>
