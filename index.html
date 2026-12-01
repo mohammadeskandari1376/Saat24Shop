@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ساعت ۲۴ | فروشگاه ساعت</title>
+<title>ساعت ۲۴ | فروشگاه آنلاین ساعت</title>
+
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#101010;color:#fff;font-family:tahoma,Arial}
@@ -15,7 +16,8 @@ a{color:#e4c477;text-decoration:none}
 .hero{text-align:center;padding:55px 15px;background:linear-gradient(120deg,#171717,#292218)}
 .hero h1{color:#e4c477;font-size:30px}
 .hero p{color:#ccc}
-.btn{background:#c9a34d;color:#111;padding:12px 22px;border:0;border-radius:6px;font-weight:bold}
+.btn{background:#c9a34d;color:#111;padding:12px 22px;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+.btn:hover{background:#e4c477}
 .section{padding:25px 16px;max-width:1100px;margin:auto}
 .section h2{color:#e4c477;text-align:center}
 .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
@@ -23,15 +25,24 @@ a{color:#e4c477;text-decoration:none}
 .product img{width:100%;height:190px;object-fit:contain;background:#fff;border-radius:8px}
 .product h3{color:#e4c477}
 .price{font-weight:bold;color:#fff}
+.cart-box{background:#1d1d1d;border:1px solid #393126;border-radius:12px;padding:18px}
+.cart-item{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid #444;padding:14px 0}
+.cart-actions{display:flex;align-items:center;gap:10px}
+.small-btn{background:#c9a34d;border:0;border-radius:5px;padding:7px 12px;cursor:pointer}
+.remove{background:#9e3434;color:white}
+.total{color:#e4c477;font-size:20px;font-weight:bold;text-align:center;margin-top:20px}
+.empty{text-align:center;color:#aaa;padding:20px}
 footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:35px}
-#cart{color:#e4c477}
 </style>
 </head>
+
 <body>
+
 <header>
 <div class="logo">SAAT 24</div>
-<p>فروشگاه تخصصی ساعت</p>
+<p>فروشگاه آنلاین ساعت</p>
 </header>
+
 <nav>
 <a href="#">صفحه اصلی</a>
 <a href="#men">ساعت مردانه</a>
@@ -39,61 +50,163 @@ footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:3
 <a href="#contact">تماس با ما</a>
 <a href="#cart">سبد خرید: <span id="count">0</span></a>
 </nav>
+
 <section class="hero">
 <h1>زمان، امضای شخصیت شماست</h1>
 <p>جدیدترین ساعت‌های مردانه و زنانه</p>
 <button class="btn" onclick="document.getElementById('men').scrollIntoView()">مشاهده محصولات</button>
 </section>
+
 <section class="section" id="men">
 <h2>ساعت‌های مردانه</h2>
 <div class="products">
+
 <div class="product">
 <img src="https://placehold.co/400x300/eeeeee/222222?text=Men+Watch" alt="ساعت مردانه">
 <h3>ساعت کلاسیک مردانه</h3>
 <p class="price">۲,۴۵۰,۰۰۰ تومان</p>
-<button class="btn" onclick="add()">افزودن به سبد</button>
+<button class="btn" onclick="add(1)">افزودن به سبد</button>
 </div>
+
 <div class="product">
 <img src="https://placehold.co/400x300/eeeeee/222222?text=Sport+Watch" alt="ساعت اسپرت">
 <h3>ساعت اسپرت مردانه</h3>
 <p class="price">۱,۸۹۰,۰۰۰ تومان</p>
-<button class="btn" onclick="add()">افزودن به سبد</button>
+<button class="btn" onclick="add(2)">افزودن به سبد</button>
 </div>
+
 </div>
 </section>
+
 <section class="section" id="women">
 <h2>ساعت‌های زنانه</h2>
 <div class="products">
+
 <div class="product">
 <img src="https://placehold.co/400x300/eeeeee/222222?text=Women+Watch" alt="ساعت زنانه">
 <h3>ساعت ظریف زنانه</h3>
 <p class="price">۲,۱۵۰,۰۰۰ تومان</p>
-<button class="btn" onclick="add()">افزودن به سبد</button>
+<button class="btn" onclick="add(3)">افزودن به سبد</button>
 </div>
+
 <div class="product">
 <img src="https://placehold.co/400x300/eeeeee/222222?text=Gold+Watch" alt="ساعت طلایی">
 <h3>ساعت طلایی زنانه</h3>
 <p class="price">۲,۷۵۰,۰۰۰ تومان</p>
-<button class="btn" onclick="add()">افزودن به سبد</button>
+<button class="btn" onclick="add(4)">افزودن به سبد</button>
 </div>
+
 </div>
 </section>
+
 <section class="section" id="cart">
-<h2>سبد خرید</h2>
-<p>تعداد محصولات انتخاب‌شده: <span id="cartcount">0</span></p>
+<h2>سبد خرید شما</h2>
+<div class="cart-box">
+<div id="cartitems">
+<p class="empty">سبد خرید شما خالی است.</p>
+</div>
+
+<div class="total">
+تعداد محصولات: <span id="cartcount">0</span>
+<br><br>
+مبلغ کل: <span id="total">۰</span> تومان
+</div>
+</div>
 </section>
+
 <section class="section" id="contact">
 <h2>تماس با ساعت ۲۴</h2>
 <p style="text-align:center">برای ثبت سفارش و دریافت راهنمایی با ما در ارتباط باشید.</p>
 </section>
-<footer>© تمامی حقوق برای فروشگاه ساعت ۲۴ محفوظ است.</footer>
+
+<footer>
+© تمامی حقوق برای فروشگاه آنلاین ساعت ۲۴ محفوظ است.
+</footer>
+
 <script>
-let count=0;
-function add(){
-count++;
-document.getElementById('count').textContent=count;
-document.getElementById('cartcount').textContent=count;
+const products = [
+{id:1,name:"ساعت کلاسیک مردانه",price:2450000},
+{id:2,name:"ساعت اسپرت مردانه",price:1890000},
+{id:3,name:"ساعت ظریف زنانه",price:2150000},
+{id:4,name:"ساعت طلایی زنانه",price:2750000}
+];
+
+let cart = [];
+
+function formatPrice(number){
+return number.toLocaleString("fa-IR");
 }
+
+function add(id){
+let item=cart.find(x=>x.id===id);
+
+if(item){
+item.qty++;
+}else{
+let product=products.find(x=>x.id===id);
+cart.push({...product,qty:1});
+}
+
+renderCart();
+document.getElementById("cart").scrollIntoView({behavior:"smooth"});
+}
+
+function changeQty(id,amount){
+let item=cart.find(x=>x.id===id);
+if(!item)return;
+
+item.qty+=amount;
+
+if(item.qty<=0){
+cart=cart.filter(x=>x.id!==id);
+}
+
+renderCart();
+}
+
+function removeItem(id){
+cart=cart.filter(x=>x.id!==id);
+renderCart();
+}
+
+function renderCart(){
+let box=document.getElementById("cartitems");
+let totalCount=0;
+let totalPrice=0;
+
+if(cart.length===0){
+box.innerHTML='<p class="empty">سبد خرید شما خالی است.</p>';
+}else{
+box.innerHTML=cart.map(item=>{
+totalCount+=item.qty;
+totalPrice+=item.price*item.qty;
+
+return `
+<div class="cart-item">
+<div>
+<strong>${item.name}</strong>
+<p>${formatPrice(item.price)} تومان</p>
+</div>
+
+<div class="cart-actions">
+<button class="small-btn" onclick="changeQty(${item.id},-1)">−</button>
+<strong>${formatPrice(item.qty)}</strong>
+<button class="small-btn" onclick="changeQty(${item.id},1)">+</button>
+<button class="small-btn remove" onclick="removeItem(${item.id})">حذف</button>
+</div>
+
+</div>
+`;
+}).join("");
+}
+
+document.getElementById("count").textContent=formatPrice(totalCount);
+document.getElementById("cartcount").textContent=formatPrice(totalCount);
+document.getElementById("total").textContent=formatPrice(totalPrice);
+}
+
+renderCart();
 </script>
+
 </body>
 </html>
