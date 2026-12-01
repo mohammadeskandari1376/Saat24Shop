@@ -4,165 +4,96 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ساعت ۲۴ | فروشگاه تخصصی ساعت</title>
+<title>ساعت ۲۴ | فروشگاه ساعت</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Tahoma,Arial;background:#101010;color:#eee}
-header{background:#080808;padding:22px;text-align:center;border-bottom:1px solid #b99745}
-.logo{font-size:35px;color:#d9b65b;font-weight:bold}
-header p{color:#bbb;margin:8px}
-nav{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;padding:16px;background:#171717}
-nav a{color:#e4c675;text-decoration:none;padding:8px}
-.hero{text-align:center;padding:65px 15px;background:linear-gradient(130deg,#171717,#34302a)}
-.hero h1{color:#e8c66c;font-size:30px}
-.hero p{color:#ddd;line-height:2}
-button{background:#c9a64e;color:#111;border:0;padding:12px 20px;border-radius:7px;font-weight:bold;cursor:pointer}
-button:hover{background:#e8c66c}
-.search{display:block;width:90%;max-width:500px;margin:25px auto;padding:14px;border-radius:8px;border:1px solid #b99745;background:#222;color:white}
-h2{text-align:center;color:#e4c675;margin:35px 0 20px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px;padding:15px;max-width:1100px;margin:auto}
-.product{background:#202020;border:1px solid #444;border-radius:12px;padding:12px;text-align:center}
-.product img{width:100%;height:160px;object-fit:contain;background:#292929;border-radius:8px}
-.product h3{font-size:15px}
-.price{color:#e8c66c;font-weight:bold}
-.product button{width:100%;margin-top:10px}
-#cart{background:#202020;max-width:700px;margin:35px auto;padding:20px;border-radius:12px}
-#cart p{line-height:2}
-footer{text-align:center;background:#080808;color:#aaa;padding:25px;margin-top:40px;line-height:2}
-footer strong{color:#e8c66c}
+body{margin:0;background:#101010;color:#fff;font-family:tahoma,Arial}
+header{background:#080808;padding:22px;text-align:center;border-bottom:1px solid #b99545}
+.logo{font-size:30px;color:#d9b45c;font-weight:bold}
+nav{display:flex;justify-content:center;gap:22px;padding:17px;flex-wrap:wrap}
+a{color:#e4c477;text-decoration:none}
+.hero{text-align:center;padding:55px 15px;background:linear-gradient(120deg,#171717,#292218)}
+.hero h1{color:#e4c477;font-size:30px}
+.hero p{color:#ccc}
+.btn{background:#c9a34d;color:#111;padding:12px 22px;border:0;border-radius:6px;font-weight:bold}
+.section{padding:25px 16px;max-width:1100px;margin:auto}
+.section h2{color:#e4c477;text-align:center}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.product{background:#1d1d1d;border:1px solid #393126;border-radius:12px;padding:14px;text-align:center}
+.product img{width:100%;height:190px;object-fit:contain;background:#fff;border-radius:8px}
+.product h3{color:#e4c477}
+.price{font-weight:bold;color:#fff}
+footer{text-align:center;background:#080808;padding:25px;color:#aaa;margin-top:35px}
+#cart{color:#e4c477}
 </style>
 </head>
 <body>
-
 <header>
 <div class="logo">SAAT 24</div>
-<p>فروشگاه تخصصی ساعت مردانه و زنانه</p>
+<p>فروشگاه تخصصی ساعت</p>
 </header>
-
 <nav>
 <a href="#">صفحه اصلی</a>
 <a href="#men">ساعت مردانه</a>
 <a href="#women">ساعت زنانه</a>
-<a href="#cart">سبد خرید 🛒</a>
+<a href="#contact">تماس با ما</a>
+<a href="#cart">سبد خرید: <span id="count">0</span></a>
 </nav>
-
 <section class="hero">
-<h1>به دنیای ساعت ۲۴ خوش آمدید</h1>
-<p>زیبایی، اصالت و کیفیت را با ما تجربه کنید</p>
-<button onclick="document.getElementById('products').scrollIntoView()">مشاهده محصولات</button>
+<h1>زمان، امضای شخصیت شماست</h1>
+<p>جدیدترین ساعت‌های مردانه و زنانه</p>
+<button class="btn" onclick="document.getElementById('men').scrollIntoView()">مشاهده محصولات</button>
 </section>
-
-<input class="search" id="search" placeholder="جستجوی ساعت..." oninput="filterProducts()">
-
-<h2 id="men">⌚ ساعت‌های مردانه</h2>
-<div class="products" id="products">
-
-<div class="product" data-name="ساعت مردانه کلاسیک">
-<img src="https://placehold.co/300x220/252525/d9b65b?text=Men+Watch" alt="ساعت مردانه کلاسیک">
-<h3>ساعت مردانه کلاسیک</h3>
-<p class="price">۲,۵۰۰,۰۰۰ تومان</p>
-<button onclick="addCart('ساعت مردانه کلاسیک',2500000)">افزودن به سبد</button>
-</div>
-
-<div class="product" data-name="ساعت مردانه اسپرت">
-<img src="https://placehold.co/300x220/252525/d9b65b?text=Sport+Watch" alt="ساعت مردانه اسپرت">
-<h3>ساعت مردانه اسپرت</h3>
-<p class="price">۱,۹۰۰,۰۰۰ تومان</p>
-<button onclick="addCart('ساعت مردانه اسپرت',1900000)">افزودن به سبد</button>
-</div>
-
-<div class="product" data-name="ساعت مردانه لوکس">
-<img src="https://placehold.co/300x220/252525/d9b65b?text=Luxury+Watch" alt="ساعت مردانه لوکس">
-<h3>ساعت مردانه لوکس</h3>
-<p class="price">۳,۲۰۰,۰۰۰ تومان</p>
-<button onclick="addCart('ساعت مردانه لوکس',3200000)">افزودن به سبد</button>
-</div>
-
-</div>
-
-<h2 id="women">⌚ ساعت‌های زنانه</h2>
+<section class="section" id="men">
+<h2>ساعت‌های مردانه</h2>
 <div class="products">
-
-<div class="product" data-name="ساعت زنانه شیک">
-<img src="https://placehold.co/300x220/252525/d9b65b?text=Women+Watch" alt="ساعت زنانه شیک">
-<h3>ساعت زنانه شیک</h3>
-<p class="price">۲,۲۰۰,۰۰۰ تومان</p>
-<button onclick="addCart('ساعت زنانه شیک',2200000)">افزودن به سبد</button>
+<div class="product">
+<img src="https://placehold.co/400x300/eeeeee/222222?text=Men+Watch" alt="ساعت مردانه">
+<h3>ساعت کلاسیک مردانه</h3>
+<p class="price">۲,۴۵۰,۰۰۰ تومان</p>
+<button class="btn" onclick="add()">افزودن به سبد</button>
 </div>
-
-<div class="product" data-name="ساعت زنانه طلایی">
-<img src="https://placehold.co/300x220/252525/d9b65b?text=Gold+Watch" alt="ساعت زنانه طلایی">
-<h3>ساعت زنانه طلایی</h3>
-<p class="price">۲,۸۰۰,۰۰۰ تومان</p>
-<button onclick="addCart('ساعت زنانه طلایی',2800000)">افزودن به سبد</button>
+<div class="product">
+<img src="https://placehold.co/400x300/eeeeee/222222?text=Sport+Watch" alt="ساعت اسپرت">
+<h3>ساعت اسپرت مردانه</h3>
+<p class="price">۱,۸۹۰,۰۰۰ تومان</p>
+<button class="btn" onclick="add()">افزودن به سبد</button>
 </div>
-
-<div class="product" data-name="ساعت زنانه کلاسیک">
-<img src="https://placehold.co/300x220/252525/d9b65b?text=Classic+Watch" alt="ساعت زنانه کلاسیک">
-<h3>ساعت زنانه کلاسیک</h3>
-<p class="price">۱,۷۰۰,۰۰۰ تومان</p>
-<button onclick="addCart('ساعت زنانه کلاسیک',1700000)">افزودن به سبد</button>
 </div>
-
-</div>
-
-<section id="cart">
-<h2>🛒 سبد خرید شما</h2>
-<div id="items">سبد خرید خالی است.</div>
-<p id="total">مبلغ کل: ۰ تومان</p>
-<button onclick="checkout()">ثبت سفارش</button>
-<p id="message"></p>
 </section>
-
-<footer>
-<strong>SAAT 24</strong>
-<p>فروشگاه اینترنتی ساعت ۲۴</p>
-<p>خریدی مطمئن و آسان</p>
-</footer>
-
+<section class="section" id="women">
+<h2>ساعت‌های زنانه</h2>
+<div class="products">
+<div class="product">
+<img src="https://placehold.co/400x300/eeeeee/222222?text=Women+Watch" alt="ساعت زنانه">
+<h3>ساعت ظریف زنانه</h3>
+<p class="price">۲,۱۵۰,۰۰۰ تومان</p>
+<button class="btn" onclick="add()">افزودن به سبد</button>
+</div>
+<div class="product">
+<img src="https://placehold.co/400x300/eeeeee/222222?text=Gold+Watch" alt="ساعت طلایی">
+<h3>ساعت طلایی زنانه</h3>
+<p class="price">۲,۷۵۰,۰۰۰ تومان</p>
+<button class="btn" onclick="add()">افزودن به سبد</button>
+</div>
+</div>
+</section>
+<section class="section" id="cart">
+<h2>سبد خرید</h2>
+<p>تعداد محصولات انتخاب‌شده: <span id="cartcount">0</span></p>
+</section>
+<section class="section" id="contact">
+<h2>تماس با ساعت ۲۴</h2>
+<p style="text-align:center">برای ثبت سفارش و دریافت راهنمایی با ما در ارتباط باشید.</p>
+</section>
+<footer>© تمامی حقوق برای فروشگاه ساعت ۲۴ محفوظ است.</footer>
 <script>
-let cart=[];
-
-function addCart(name,price){
-cart.push({name,price});
-renderCart();
-alert('محصول به سبد خرید اضافه شد');
-}
-
-function renderCart(){
-let items=document.getElementById('items');
-let total=0;
-if(cart.length===0){
-items.innerHTML='سبد خرید خالی است.';
-}else{
-items.innerHTML=cart.map((item,i)=>{
-total+=item.price;
-return `<p>${item.name} - ${item.price.toLocaleString('fa-IR')} تومان <button onclick="removeItem(${i})">حذف</button></p>`;
-}).join('');
-}
-document.getElementById('total').innerText='مبلغ کل: '+total.toLocaleString('fa-IR')+' تومان';
-}
-
-function removeItem(i){
-cart.splice(i,1);
-renderCart();
-}
-
-function filterProducts(){
-let value=document.getElementById('search').value.toLowerCase();
-document.querySelectorAll('.product').forEach(p=>{
-p.style.display=p.dataset.name.toLowerCase().includes(value)?'block':'none';
-});
-}
-
-function checkout(){
-if(cart.length===0){
-alert('سبد خرید خالی است');
-return;
-}
-document.getElementById('message').innerText='سبد خرید شما آماده ثبت سفارش است. برای فعال شدن ثبت سفارش واقعی و پرداخت آنلاین باید سیستم ثبت سفارش و درگاه بانکی متصل شود.';
+let count=0;
+function add(){
+count++;
+document.getElementById('count').textContent=count;
+document.getElementById('cartcount').textContent=count;
 }
 </script>
-
 </body>
 </html>
